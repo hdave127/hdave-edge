@@ -15,7 +15,8 @@ fifth-season.de {
     }
 
     @zitadel {
-        path /oauth/* /oidc/* /.well-known/* /ui/* /management/* /admin/* /v2/* /debug/* /zitadel.* /caos.*
+        # /assets/v1/* = Branding-Logos/Icons und Avatare aus Zitadel (nicht /assets/* allgemein, das sind die Frontend-Bundles)
+        path /oauth/* /oidc/* /.well-known/* /ui/* /management/* /admin/* /v2/* /debug/* /assets/v1/* /zitadel.* /caos.*
     }
     handle @zitadel {
         reverse_proxy fs-zitadel:8080
