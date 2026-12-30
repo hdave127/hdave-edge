@@ -9,6 +9,12 @@ fifth-season.de {
         reverse_proxy fs-backend:5000
     }
 
+    # Zitadel-Diagnose (Healthcheck, Metriken) nur intern. Eigener Block, sonst kaeme die App-Seite mit 200.
+    @debug path /debug /debug/*
+    handle @debug {
+        respond 404
+    }
+
     # Login v2 (Next.js-Container) — muss vor dem allgemeinen Zitadel-Match stehen.
     handle /ui/v2/login* {
         reverse_proxy fs-login:3000
@@ -16,7 +22,7 @@ fifth-season.de {
 
     @zitadel {
         # /assets/v1/* = Branding-Logos/Icons und Avatare aus Zitadel (nicht /assets/* allgemein, das sind die Frontend-Bundles)
-        path /oauth/* /oidc/* /.well-known/* /ui/* /management/* /admin/* /v2/* /debug/* /assets/v1/* /zitadel.* /caos.*
+        path /oauth/* /oidc/* /.well-known/* /ui/* /management/* /admin/* /v2/* /assets/v1/* /zitadel.* /caos.*
     }
     handle @zitadel {
         reverse_proxy fs-zitadel:8080

@@ -38,8 +38,19 @@ Alle App-Stacks hängen sich an ein gemeinsames externes Docker-Netz `web`. Nur 
 | `SERVER_HOST` | Hostname/IP des Servers |
 | `SERVER_USER` | SSH-User |
 | `SERVER_SSH_KEY` | privater SSH-Key (OpenSSH-Format, ohne Passphrase) |
+| `SERVER_HOST_KEY` | öffentliche Host-Keys des Servers (siehe unten) |
 
 Mehr braucht's nicht — alles andere ist direkt im Caddyfile.
+
+### Host-Key des Servers
+
+Der Deploy verbindet sich nur mit dem Server, dessen Host-Key in `SERVER_HOST_KEY` steht. Fehlt das Secret oder passt der Key nicht, bricht er ab. Auf dem Server selbst auslesen, nicht per `ssh-keyscan` von außen. Den Fingerprint (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) in der Hetzner-Konsole gegenprüfen:
+
+```bash
+cat /etc/ssh/ssh_host_*_key.pub
+```
+
+Die komplette Ausgabe (alle Zeilen) als Secret eintragen, hier und mit demselben Wert im Repo `FifthSeason`. Nach einer Neuinstallation des Servers oder neuen Host-Keys in beiden Repos aktualisieren.
 
 ## Deployment
 
